@@ -46,7 +46,7 @@ class BigIPRestClient(requests.Session):
         # Remove any user/pw, since it's been already configured via auth
         self.url = self.url._replace(netloc=self.url.hostname)
         retry = Retry(total=3, backoff_factor=1, status_forcelist=(429, 500, 502, 503, 504))
-        adapter = TimeoutHTTPAdapter(max_retries=retry, pool_connections=1, pool_maxsize=2)
+        adapter = TimeoutHTTPAdapter(max_retries=retry, pool_connections=1, pool_maxsize=6)
 
         self.mount('https://', adapter)
         self.mount("http://", adapter)
